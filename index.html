@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>OmarTV · المشغل</title>
+  
+  <!-- Font Awesome & HLS.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.4.12/hls.min.js"></script>
+  
+  <!-- Manifest مدمج -->
+  <link rel="manifest" href='data:application/json;base64,ewogICJuYW1lIjogIk9tYXJUViIsCiAgInNob3J0X25hbWUiOiAiT21hclRWIiwKICAiZGVzY3JpcHRpb24iOiAi0YzQvdC40L/QvdCw0LQg0LzQsNCx0LDRgNC40LrQsNGCINC4INCw0LvQv9Cw0L3RgdCw0LwiLAogICJzdGFydF91cmwiOiAiaW5kZXguaHRtbCIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzEyMTIxMiIsCiAgInRoZW1lX2NvbG9yIjogIiNlNTA5MTQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUJBQUFBQVFDQVlBQUFBQ2NnQUFBQUFCR05CSlRRQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFCU0VWT1I0SGV1Wld0Qk1WQ0hjZmJmYk1RemprbWJkZEVaRUNXRE1JV2dWNXdUT2c2U2k3YzNNM0kweGpZbXI3c05FSTJkSFJrQllEMncwRFRVVUpCSUVpMUZLRHdUZkxmVXlVSGpRR2lrY2ZOV3IxNzN0WGhKZVg3UDMvTGozN3VkR2tuTkRBVWpxYzA3K1o5OHZmdit1cmFvQ2dLQW9Da0N3T3c3RHNPdzdEc09nN0RvT3c3Q3NPdzdEc093N0RzT3c3Q3NPdzdEc09nN0RvT3c3Q3NPdzdEc093N0RzT3c3RGtBTm1aR3pPVDd2UnNnaU1mNGF2cFk3dStzdm9CQUFBQUFFbEZUa1N1UW1DQyIgLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFCQUFBQUFRQ0FZQUFBQUNjZ0FBQUFBQkdOQkpUUUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQlNFVk9SNEhldVpXdEJNVkNIY2ZiZmJNUXpqa21iZGRFWkVDV0RNSVdnVjV3VE9nNlNpN2MzTTNJMHhqWW1yN3NOSUUyZEhSa0JZRDJ3MERUVVVKQklFaTFGS0R3VGZMZlV5VUhqUUdpa2NmTldyMTczdFhoSmVYN1AzL0xqMzd1ZEdrbk5EQVVqcWMwNysaOTh2ZnYrdXJhb0NnS0FvQ2tDd093N0RzT3c3RHNPZzdEb093N0NzT3c3RHNPdzdEc093N0NzT3c3RG9PZzdEb093N0NzT3c3RHNPdzdEc093N0RrQU5tWkd6T1Q3dlJzZ2lNZjRhdnBZN3Urc3ZvQkFBQUFBRWxGVGtTdVFtQ0MiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdLAogICJkaXIiOiAicnRsIiwKICAibGFuZyI6ICJhciIKfQ=='>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --primary: #e50914;
+      --text: #f5f5f5;
+      --text-muted: #aaa;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      overflow-x: hidden;
+      padding-bottom: 20px;
+    }
+
+    /* header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0a0a0a;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+    }
+    .header-top h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .header-top h3 span:last-child { color: var(--primary); }
+    .header-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 6px 8px;
+      transition: 0.2s;
+    }
+    .header-btn:active { opacity: 0.5; }
+
+    .tab-bar {
+      display: flex;
+      background: #0f0f0f;
+      border-top: 1px solid #222;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 0;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: #fff;
+      border-bottom: 3px solid var(--primary);
+    }
+    .tab-btn i { margin-left: 6px; }
+
+    .container {
+      padding: 12px 12px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* match card */
+    .match-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      border: 2px solid #2a2a2a;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .match-card:active { transform: scale(0.98); border-color: var(--primary); }
+    .top {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .top span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 60px;
+    }
+    .top img {
+      height: 46px;
+      width: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+    .top h5 {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #eee;
+      text-align: center;
+      font-weight: 700;
+    }
+    .status-box {
+      background: #2a2a2a;
+      color: #ddd;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid #444;
+      display: inline-block;
+      min-width: 70px;
+      text-align: center;
+    }
+    .match-time-text {
+      display: block;
+      text-align: center;
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+    .bottom {
+      margin-top: 10px;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #ccc;
+    }
+    .bottom i { margin-left: 4px; color: var(--primary); }
+    .inside {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    /* channels grid */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .channel-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      aspect-ratio: 1/1;
+      border: 2px solid #2a2a2a;
+      transition: 0.15s;
+    }
+    .channel-card:active {
+      transform: scale(0.93);
+      border-color: var(--primary);
+    }
+    .channel-card img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+    .channel-name {
+      font-weight: 600;
+      font-size: 11px;
+      text-align: center;
+      color: #ddd;
+      line-height: 1.3;
+    }
+
+    /* player overlay */
+    .player-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 5000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .player-overlay.active { display: flex; }
+
+    .player-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+      z-index: 20;
+      transition: opacity 0.3s;
+    }
+    .player-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+    }
+    .player-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    video#mainPlayer {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .player-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 14px 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.92), transparent);
+      transition: opacity 0.3s;
+      z-index: 10;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 6px;
+      width: 0%;
+      pointer-events: none;
+    }
+    .progress-dot {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: -5px;
+      left: 0%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(229,9,20,0.6);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: 0.1s;
+    }
+    .ctrl-btn:active { transform: scale(0.85); }
+    .time-display {
+      color: #ccc;
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .volume-slider {
+      -webkit-appearance: none;
+      width: 56px;
+      height: 3px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .quality-menu {
+      position: absolute;
+      bottom: 80px;
+      right: 10px;
+      background: #1a1a1aee;
+      backdrop-filter: blur(4px);
+      border-radius: 14px;
+      padding: 6px 0;
+      display: none;
+      min-width: 130px;
+      border: 1px solid #333;
+      z-index: 30;
+    }
+    .quality-menu.open { display: block; }
+    .quality-item {
+      padding: 10px 18px;
+      color: #ccc;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .quality-item:hover { background: #2a2a2a; color: #fff; }
+    .quality-item.active-q { color: var(--primary); }
+    .quality-item.active-q::before { content: "✓ "; }
+
+    .buffering-spinner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255,255,255,0.15);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+      z-index: 15;
+    }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .controls-hidden .player-topbar,
+    .controls-hidden .player-controls { opacity: 0; pointer-events: none; }
+
+    /* modal popup */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      display: none;
+    }
+    .modal-content {
+      background: #1c1c1c;
+      color: #fff;
+      width: 88%;
+      max-width: 340px;
+      padding: 28px 20px 24px;
+      border-radius: 28px;
+      text-align: center;
+      border: 2px solid #333;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    }
+    .modal-content h3 { font-size: 20px; margin: 8px 0 12px; }
+    .modal-content p { font-size: 14px; color: #aaa; margin-bottom: 18px; }
+    .btn-playstore, .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin: 10px 0;
+      border: 2px solid transparent;
+      transition: 0.2s;
+      gap: 8px;
+    }
+    .btn-playstore span {
+      background: linear-gradient(45deg,#4285F4,#EA4335,#FBBC05,#34A853);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-close-forever {
+      background: transparent;
+      color: #aaa;
+      border: none;
+      text-decoration: underline;
+      font-size: 13px;
+      padding: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    #toast {
+      visibility: hidden;
+      min-width: 160px;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      border-radius: 30px;
+      padding: 10px 18px;
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      font-size: 13px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+      border: 1px solid #444;
+    }
+    #toast.show { visibility: visible; }
+
+    /* sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      display: none;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 270px;
+      height: 100%;
+      background: #0e0e0e;
+      z-index: 2001;
+      transition: right 0.3s ease;
+      padding-top: 56px;
+      direction: rtl;
+      border-left: 1px solid #222;
+    }
+    .sidebar.open { right: 0; }
+    .sidebar-header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background: #0a0a0a;
+      border-bottom: 1px solid #222;
+    }
+    .sidebar-header h4 { margin: 0; color: #fff; font-size: 16px; }
+    .sidebar-close {
+      margin-right: auto;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      color: #ccc;
+      font-size: 15px;
+      border-bottom: 1px solid #1a1a1a;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .sidebar-item i { color: var(--primary); width: 22px; text-align: center; }
+    .sidebar-item:active { background: #1a1a1a; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <button class="header-btn" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <h3><span>Omar</span><span>TV</span></h3>
+    <button class="header-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i></button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('matches',this)"><i class="fa-regular fa-futbol"></i> المباريات</button>
+    <button class="tab-btn" onclick="switchTab('channels',this)"><i class="fa-solid fa-tv"></i> القنوات</button>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h4>القائمة</h4>
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a class="sidebar-item" href="#"><i class="fa-solid fa-house"></i> الرئيسية</a>
+  <a class="sidebar-item" href="https://whatsapp.com/channel/0029Vb7Y5SoGzzKOomVnWP2g" target="_blank"><i class="fa-brands fa-whatsapp"></i> تابعنا واتساب</a>
+  <a class="sidebar-item" href="https://play.google.com/store/apps/details?id=com.xpola.player" target="_blank"><i class="fa-solid fa-download"></i> تنزيل المشغل</a>
+  <div class="sidebar-item" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> إعادة تحميل</div>
+</div>
+
+<div class="container">
+  <!-- MATCHES -->
+  <div class="tab-content active" id="tab-matches">
+    <div class="match-card" data-url="ch1" data-date="2026-06-24" data-time="14:00">
+      <div class="top">
+        <span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAC1lBMVEUAAADm5ubg4ODe3t7e3t7f39/f39/f39/f39/e3t7f39/f39/i4uLt7u7k5ut4iKw5UYdGXI7v8PLfnanPS2DozdPIzts+VYqbp8Hq3+TVeYrchpWKj65AV4tMYZF2hafIy9Panaf33+P///++xtg/V40BIWkTMXTkiJfIEC7zzNLJ0N8GJWxjdqPa0t3jhpXLHjrWTGLxw8tugKkJKG2Eka7fsrrJEjDJFTLeboD44eRsf6iEka+GlbfqztbbZHfd4esVMnWHlrh3hqhHXY5NYpLf3988U4hDWYw7U4jGzd7o6/JCWYzS1+HX3Ojn6vH65+r32t/43+P55un44OTc4OpdcZ/lwcnwvMTcZnnnl6RrZpLPTWJjJVjgqLPYU2ngeoppWIbu7/Lg1+Hw8vby9Pj++vvpoa3PLknQNE3rqLO9w9Y+V41jd6MYNXbz9PhAV4vi5Othcp9jJ1nVw87GXHS4IEC3IEG7Y37Jw9MQLnLIfpTRtMSqtM3W2+fW1+PCfpZXL2MDI2pidqIMKm+xjKZUaJg4UYqMjq+Iep7WV228hJyIeZ6Aj7MNK3BbaJfQYXfMIDy0hJ0gPHuoeJXURVzSOlNOY5USMHPUt8ZGW5CFfaGbmrgjP30UMnQ2T4gfO3s9Vo18haoEJGtCWpBRZ5ihka3Ae5NPZZcJKG5UaZohPXy6kKjOKkXKGTbOgJRFXJGbfp1vdqA6U4vZXHDWS2J2eqIoQ4CRkrKMcZTQXXPEcYmKlLUUMXSDkbRtc51EWY+tq8NBV43JcYjKGje5gZomQX8VM3WUeJrRNlBqdJ/PuMhIXJBpcJuxqL8XNXYYNXcsRoIIJ21xg6sRL3O4hp9dbZwEI2tab55oe6ZwgqvYV2y3i6MyTIYkP364g5zUTWR7eaDHg5jLHDh1g6oaN3jffI2qiaXLcoiefJtidaJIdqEXNHapr8gLKW8KKG4CImoIKG1MHRW2AAAATXRSTlMAClKNrLeB8P8n1+r//////////////////////v7+///////////////////////////////////////////////////+tv/+/////hnR7ekAAALzSURBVHgB7JRFWwMxFADuilPceRCoK+7u7sXd3eXHkyD5dl+zh8AeO8fIzGoMadLoi9Fktlj/icVsMmrpbXaHLthtwoTT5dANl1Pgdzt0xJ1SMLrYeEZmVnaOgty8fA+loFA5WFRcUurxlJVXCKmsqmYmF35KNjZaUwsAdfWE0wCNXorPTziBYCgc8UZjECcaJJqYy4ZugL3f5pbWtnaeQAGkB+ggmnSyN62+BRMdqu7q7uEJHMD63mBAO5BgT8mkCpjpSBXp60cJHpDRUwaozqwKWOjIICE4wQMyesoQ1VlUgWE6MkIITvCAjJ4ySnXDKYExQnBi/CcwIaOnTAoDU9O/zMDs3Nw8UH4CsDA3twiMJb5oWTqwsipgjQWSopl16cCGV4pN/QPpwFZSwLaXsiOa2ZUO7AFC8ZkKiEsHxviJ2QsAsag3Et7/CRwcAhwdn3hPz84vCEIigPWhy6ufgL+v/5on6v8cwPqA8rATJ+QCWI+Oa5yQDtwgPQ7ghHTgFulRACfu5D9TpEcBnLiXDjw8Pj2/vHI94236/Yny8alaEAdhRZ2fX31DI6A9e8CNKIzCMLyF7qCNvmQQt2GjWmvpIm5t27Y5tW3f2uYKap2JinPK/9vAM7x63w34gG2/DdCkAT9/YSAgUBIICg4JDQuPiBQDEBVtiImNgxyA+ITEJAgCySmpaemSQEYmkPVX/spatjCQk8sI5MF6+QWFRQXFJVxAaRnokFFeUVlVDS6gphbWq6tvaAQP0NRsaWm1tLWDrKOzq5sJQE+voa9/AHS+wKDGBGAoYXhE8n9gHh0bn5AEJqeA6bw/dNJXgAIUMCMNzM4JA/MLgsDikr68sqrra1IA1jdiDIbNrTwxAOZtw84uIAfs7R8cHkkCxyc4PTsXBC4AXF6JAWQKUIAH2ObxCNBA4QqG0UBBI4szOEYTC41E9mAYjUQ0czmCYzRz0VDnwPIeaKijqdHO1sXmk3OhqVE+lsrnXvlgLZHcWaemdgMBqyP2gopU7wAAAABJRU5ErkJggg=="><h5>نيوزيلندا</h5></span>
+        <div><span class="status-box">تحقق..</span><span class="match-time-text">14:00 GMT+1</span></div>
+        <span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAI+UlEQVR4AezXBU40QRAF4PmVI+Du7u7u7u7ucBNiRHCHw6DrmnAJZELThc1WQ1ZxupJvXd8bFfjw4cOHDx8+fPhYGo1G42Q0GtupA8P9XFLkh4MMDJAJ1Q4ZUYK1rH6hXq9voF9wzgM3DzKCrCjBGhZfQAj5TT90gYdrG8gMsqMEc+DCLMfC5yVQgjnmnoQ1oPHZB+t0N7qtg2vV0LyoLG4myqxqLLMKUWSwKrH0CiytHEsteyIHKaXmJZdIkkCxJBGTJRQxCoks3lQBkcWZiGXlExn8xo5RUbO6fQ3ZsHlBhnZtgmBnwm7z9acyUdUzJZ5F5pDT0AxJSLokOA05CWKlYoEpWEAy5p+EHPslYr4JmA/DOx7zinty5Bn7nEcM5h4tcWO4Rj059owjisZ+UX9yKrL7BMjS5p0wfWMbu+QrO8ZEFDwvAHOJJPKablGvxWsCZGnPJujA9EM0y1vXp2GZxHwBvAC4Vi+uXjMFHNhcgOF+CADyliFY+nkBFgoAsvJ2tBmiYISXoDsYPsk6Syy2HD4vgIDjwNQXTtZsL4CYcjz89y8Ah299ATh82wsAbH6OF3DLfhmcAAjEQLANi7CB9F+AFSn+5zjYz7IhnJAGZoZVCXuFL9XPA3yeAB8n1k8BhN9dAOEH6j8CAF+vP7D/AwSskAX4FgFHQB5+XgDg5wUQug7fuP/+T9C8AAInfLH+CfNjFUC4wpWv/iPACN85P/MFlAW+of5pAsoAX6jfMD/iCzghoNQjfEP9vefnue68AMJvVP9YATp4HX5+fvQfsIwAQA/Aj8xPQMAebgZ+4/nJCyB4EX6w/v4COj3f+7NrDjCzJUEUjrW2bdu2bdt21m/btm3bZs7Wt0Z017uvT9Izc9GdpE7VqerqmdbUWJvG+ss0O9mvfyH+3wT01vmrOuFGlUddour4GzXUkeYI+JtDQP3NURofqBAY6yt2BPzdmBis0fzshHExawSUOgL+bowPVqmn1lcDrXEa7kx3BPwVmBiqNZmpxMM1NdqqnwPZ6asPIhGr177n56b0PezdFo32FvEMmXIE/F6d76n10exUv8DMZN+PRh3uzNRgW5JGewrsutTuF2qgJRqi7HeBZia6ZbC5A7bGSmTKEeAVGC/t8/VUm3yXhjt+KTEQMdgaDxlEglVBqRrvL9fPYCRlqCbpDqV+thaEOAI8AskxAtZVdfwNasx6Sh3lX+DJP5KD8fubwtXXGCaMPzs9JMA7HWWfqTH7GVXFXSsImBxudAR4r3Kqlf7FBqqKvcYIeFLVCTepKOBY1ZpXlwSfqpb81wVAfcajKrZ7Ncl3ineqvietIuYKpX2xHmQ5ArwCXc9csJXKIy9SQ+YTqku5R1kLtzUDH6O0z9ZRc+6LAqDWDJ/62doq9D9KWYu2EdcQUBZ+nq2xhUa6cxwBXoHu5yzZWSUhpxkBj6vBvDx78Q7C+yGgKfeFXxNgUXCSshZvr/r0h4kauz5Z2Ut2ImE7ArxioCVGeSusOeZ/9PcEPKb8VQease/G2L8hAK3nO2/VAYIsoqbA7wjlrtibXOEI8Apq+0Lfw4XRMT4DfSexZny9+c8JQPvt3maqtHxRGHC05YRHIM0I3EcFvoepp87XEeAV3dXLVBx0onKW7obx8WqVhJ6hypirMPSvCbB7V9u4yiTrdJOgR5hjkrWjigNPUFflIkeAV1B2bladbYl3a4yPV1tCvlidFV9BjjorFwqAloI3uWfPviZpkwOYQ1TYGmepvfQTR4BXtBW9p4qoS5VmpSgezcDLhyyh9tSuMokK1ORIEzU+cqXumuUaak+2CLnS3n1IDUYYyZqWdasR5BGOgOa8l6njSbgYH6+mqmEXTPONnbAl3TvY7drvOM4EeGaydRIE8L5SP11TFdGXqSnneUeAR1DFmPEupx2hurQHMSj6Tx+Iut5GntK/3JBhv3M10pXDMw5oVJ/2kOpS72WurXEp0eAI8Agz4H0QQMVjXn4b+s5JGG1oej+m658qc8GWDDSee3ROTY4CkChVJ9yszK+3QMboJzkCvKI68RbkQ5mWhAdaYjUz2YvssKnC44kK9gmUmqq33xYV9izR3kngXSSJBG4EcGx5gyPAK0im5VEXq7t6uQANN4w/MVSnMdP6Ar/DKTEZ/OYe5wf2TgKRIECmpipChjzCEUACpsc/NdaOrCA/GFRtJR+RhGnOIT1qt+uaxFvxeK6piNTXEMy7dFSJGiLJEeAVHMCAzooFSJAl2WxqffRd3VVL1Vm5gLYzg/zAPaJFXVWLKUeRKfYSP67lCPAO8+QQq/MbMDanXZqZ6KFHhIEFMDID6QGTQ/X2uwa5QoaQKyJBvxOOAAze3xyp0Z58PJ9osOT7ALLDPkFdlYttLGCjZZHwOYO8YZu4d5jHYQ2nYY6APwK8vbce/Q+gq0mVQ71P2Yl3Gzl5Gjb9J/kONEdjdMsXfuqxwT3gCPiTMD83TWLlhIuNl5GTwiA/IFH2rMXemfp//i3lG87hwgSAGAgCIHJu/Zf76CO3BJKBmZmr3f20qo4zE44I2N1hM4NVdRWRlZlXIvp/7d0BBoRQFIVh1QbaR9CDNli0unbQMp6UgXFBeFHjn+uEiwvA+P7UAMchAAQG6Cf8q/F9A3Bof3g1viAAQAfwWvz7AE3TOATA4AJ4Ab5XAAAN4AX4dhTfJQACBugcHuHb/YQvCADQATzHL+ApvjQABz/RATx45QB8QQCG7A+vxfcIAHAZegn/fvy6riUBOLg//P3HluOrAnBwDq/HdwvwEI+iez/17vj6AAJ0Nb4+AAfn8Hp8fQCKLYF3wK+q6v8BKChHL+Hfis8DXAw4tG17yNABvADffutOBxyKCZNhGLI/uB6e4tv1fZ/phEkx4jPPc+bYHJ3Dw6f+Bt9uHMdMR3yKGat1XT8ppe0ej6NTePzUA/yu6zazwjNWV0Nuy7LsFsEfncOr8M0IDrmddzVlaHXtdWTfBPswe/8tpRFBtCeh7DceKaU8TVM2GzplWFyMeQrHPO1izlY5Z3teDDoLBp2Li0lz30nzOMEFQgSIAHERIALEie4LEOL5mRu48bsAAAAASUVORK5CYII="><h5>مصر</h5></span>
+      </div>
+      <div class="bottom"><span><i class="fa-solid fa-trophy"></i> FIFA World Cup - Round 2</span><div class="inside"><span><i class="fa-solid fa-tv"></i> beIN Max 2</span><span><i class="fa-solid fa-microphone"></i> علي محمد علي</span></div></div>
+    </div>
+
+    <div class="match-card" data-url="ch1" data-date="2026-06-24" data-time="10:00">
+      <div class="top">
+        <span><img src="https://ssl.gstatic.com/onebox/media/sports/logos/optimized/1xBWyjjkA6vEWopPK3lIPA_96x96.png"><h5>الأرجنتين</h5></span>
+        <div><span class="status-box">تحقق..</span><span class="match-time-text">18:00 GMT+1</span></div>
+        <span><img src="https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HwYB-wsdd6M2WmLXSkd6Sg_96x96.png"><h5>النمسا</h5></span>
+      </div>
+      <div class="bottom"><span><i class="fa-solid fa-trophy"></i> FIFA World Cup - Round 2</span><div class="inside"><span><i class="fa-solid fa-tv"></i> beIN Max 1</span><span><i class="fa-solid fa-microphone"></i> حسن عيدروس</span></div></div>
+    </div>
+
+    <div class="match-card" data-url="ch1" data-date="2026-06-24" data-time="22:00">
+      <div class="top">
+        <span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABUFBMVEUAAADb29vg4ODg4ODf39/f39/f39/e3t7g4OD////g4ODe3t7d3t+hq81dcrg6Va0xTakwTakvTKkuS6kuSqgtSaj////wSVfwSVbwSFbwSFXwR1XwRlTvTlvtbHfnqK3g3t7T1dxWbLYePaIaOaAZOZ8YOJ8XN58WNp4VNZ7uNUTuNEPuM0LuMkLuMUHuMUDtZnHh1dXg4OBSaLTuMD/tYm3g3d6ZpcobOqDnoqdMZLHsXmknRKXuPEoUNJ3tLz4TM50SM5wRMpztLj4QMZwPMJvtLT0OL5vtLDwNLpoMLZrtLDsLLJoKLJntKzoJK5ntKjoVNZwIKpjsNEM6VKjnVGCJlsDglpvc3d40T6LjTVrf3d3O0Ng0TaEIKpcHKZjrKjrhTVre0NGJlr46U6MVM5cKKpMJKZL09PTjLDvjLDrjKzrjKjniM0LgU17dlJu5+iI4AAAAcHRSTlMAB1ur3/n/VOMCklX9+fr+//////////////////36+f37+//////////////////7+1r7//v9+f/5+vr+/v/////////////////////////+//75+fn5/fv7/fr7////+/r5+f7//////////vn5VkEsqgAAAqNJREFUeAHszbVBREEABNA3Zx9JkJAOcPpvAi0Bhwx3ic51w3vrOuZmNpf2+T+z+f7XN6DKlzJq36+9AYv5UE7j+xlQAyj6v48ABLD8jlb+EO0tBkvQ/kSSXKD5CDSAfGIjCT0B9wZbD0T7s/fW6hmf+QY14OCL1lotCmg2Gvt8HWgPOMJWUyFvdRy1Bwjqdwpp1pCegBqIAvoHXEHa2iSi3TMC/JBaBzkRxDAQRZPYrLLm/kcFsRiN6K/wKcU7pO5nVRxP03wGV1hxC8PH8ybegOK1zSOK7DwBTuli1kjAh9QHOP85g/l4+lObPPCP8wyYIi9JAF8CePWBFz9tAD7wJ0YhM8hXgTPehxngFQ3g1cqvfBN80cyXTfAZ0PfiCJgAvPszmQF494d+BfusO08TJzSa8G9/BgEkAXjxb/ZgBfs8cUJoAD3gdREasPASANX24kwDbG9g/7vARoCW70E+BAbw3yLnPQATOB8GGK36cpsBbAbgxWcAmwF4b8IA/Mt1ybt90chP9Rmg2IA4eD+gnfwWQffaDJDsgQdg6R4E/iHAaKNX7l/vQZD0fg8swOhQF59vt9Er9CvZA9exYfV8zWfg/puiP9px9/cfUgvsNxEDWD4D591nA9fdf1WhgeCBvzADpd0fD7/Y4Agv918IfCYIdBBF37/Juc9ql0O/Rr4HkW/XNMB5P+mPFlxKfLmm9z4ToFboo9rx0C9r4Lb7S65pUAcf6texQVXuj/oh0aCIVzm/6I/1btCHBJUdz2MgbPA9/StAUa6fCI0Umc/FCDLyHHIQnQfS65i5eTCN4OXFbwWm+QKCHKuBjPNYphqDuIFzgSSNVjBCpREk0IQ3qxFTjQjdXH8YqAlYvqEn/v8sVDX/P60nrOk35U45GAWjAACpSEJ3t5oSswAAAABJRU5ErkJggg=="><h5>فرنسا</h5></span>
+        <div><span class="status-box">تحقق..</span><span class="match-time-text">22:00 GMT+1</span></div>
+        <span><img src="data:image/png;base64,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"><h5>العراق</h5></span>
+      </div>
+      <div class="bottom"><span><i class="fa-solid fa-trophy"></i> FIFA World Cup - Round 2</span><div class="inside"><span><i class="fa-solid fa-tv"></i> beIN Max 2</span><span><i class="fa-solid fa-microphone"></i> عامر الخضيري</span></div></div>
+    </div>
+  </div>
+
+  <!-- CHANNELS -->
+  <div class="tab-content" id="tab-channels">
+    <div class="channels-grid">
+      <div class="channel-card" data-chid="ch1" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Sports 1</div></div>
+      <div class="channel-card" data-chid="ch2" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Sports 2</div></div>
+      <div class="channel-card" data-chid="ch3" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Max 1</div></div>
+      <div class="channel-card" data-chid="ch4" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Max 2</div></div>
+      <div class="channel-card" data-chid="ch5" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Max 3</div></div>
+      <div class="channel-card" data-chid="ch6" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/BeIN_Sports_1_logo.svg/120px-BeIN_Sports_1_logo.svg.png"><div class="channel-name">beIN Max 4</div></div>
+      <div class="channel-card" data-chid="ch7" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/SSC_Sport_logo.png/120px-SSC_Sport_logo.png"><div class="channel-name">SSC Sport 1</div></div>
+      <div class="channel-card" data-chid="ch8" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/SSC_Sport_logo.png/120px-SSC_Sport_logo.png"><div class="channel-name">SSC Sport 2</div></div>
+      <div class="channel-card" data-chid="ch9" onclick="openPlayer(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/SSC_Sport_logo.png/120px-SSC_Sport_logo.png"><div class="channel-name">SSC Sport 3</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYER OVERLAY -->
+<div class="player-overlay" id="playerOverlay">
+  <div class="buffering-spinner" id="spinner"></div>
+  <div class="player-topbar">
+    <button class="player-close" onclick="closePlayer()"><i class="fa-solid fa-arrow-right"></i></button>
+    <span class="player-title" id="playerTitle">القناة</span>
+    <button class="ctrl-btn" onclick="toggleFullscreen()"><i class="fa-solid fa-expand" id="fsIcon"></i></button>
+  </div>
+  <video id="mainPlayer" playsinline></video>
+  <div class="player-controls" id="playerControls">
+    <div class="progress-bar-wrap" id="progressWrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+      <div class="progress-dot" id="progressDot"></div>
+    </div>
+    <div class="controls-row">
+      <div class="controls-left">
+        <button class="ctrl-btn" onclick="togglePlay()" id="playBtn"><i class="fa-solid fa-pause"></i></button>
+        <button class="ctrl-btn" onclick="seekBack()"><i class="fa-solid fa-rotate-left"></i><span style="font-size:9px;vertical-align:super;">10</span></button>
+        <button class="ctrl-btn" onclick="seekForward()"><i class="fa-solid fa-rotate-right"></i><span style="font-size:9px;vertical-align:super;">10</span></button>
+        <span class="time-display" id="timeDisplay">مباشر</span>
+      </div>
+      <div class="controls-right">
+        <div class="volume-wrap">
+          <button class="ctrl-btn" onclick="toggleMute()" id="muteBtn"><i class="fa-solid fa-volume-high"></i></button>
+          <input type="range" class="volume-slider" id="volSlider" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+        </div>
+        <button class="ctrl-btn" onclick="toggleQuality()"><i class="fa-solid fa-sliders"></i></button>
+        <button class="ctrl-btn" onclick="reloadStream()"><i class="fa-solid fa-arrows-rotate"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="quality-menu" id="qualityMenu">
+    <div class="quality-item active-q" onclick="setQuality('auto',this)"><i class="fa-solid fa-wand-magic-sparkles"></i> تلقائي</div>
+  </div>
+</div>
+
+<!-- POPUP MODAL -->
+<div class="modal-overlay" id="popup">
+  <div class="modal-content">
+    <i class="fa-solid fa-circle-exclamation" style="font-size:36px;color:#FBBC05;margin-bottom:8px;"></i>
+    <h3>خطوة ضرورية</h3>
+    <p style="font-size:14px;">يجب تنزيل مشغل التطبيق الرسمي للمشاهدة.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.xpola.player" class="btn-playstore"><span>تنزيل المشغل</span></a>
+    <a href="https://whatsapp.com/channel/0029Vb7Y5SoGzzKOomVnWP2g" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> تابعنا</a>
+    <button class="btn-close-forever" onclick="closePopupForever()">فهمت، إغلاق</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // ========== CHANNEL DATA ==========
+  const channels = {
+    ch1: { name:"beIN Sports 1", url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch2: { name:"beIN Sports 2", url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch3: { name:"beIN Max 1",    url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch4: { name:"beIN Max 2",    url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch5: { name:"beIN Max 3",    url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch6: { name:"beIN Max 4",    url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch7: { name:"SSC Sport 1",   url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch8: { name:"SSC Sport 2",   url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+    ch9: { name:"SSC Sport 3",   url:"http://114816248306.elg-26.com:80/live/645786ZEReytRT/flaj1pjm0z/2541.m3u8" },
+  };
+
+  let hls = null;
+  let currentChId = null;
+  let hideTimer = null;
+  const video = document.getElementById('mainPlayer');
+  const overlay = document.getElementById('playerOverlay');
+  const spinner = document.getElementById('spinner');
+
+  // ========== PLAYER FUNCTIONS ==========
+  function openPlayer(card) {
+    const chId = card.getAttribute('data-chid') || card;
+    currentChId = chId;
+    const ch = channels[chId];
+    if (!ch) return showToast("القناة غير متاحة");
+    document.getElementById('playerTitle').innerText = ch.name;
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    loadStream(ch.url);
+    resetHideTimer();
+    document.getElementById('qualityMenu').classList.remove('open');
+  }
+
+  function loadStream(url) {
+    spinner.style.display = 'block';
+    if (hls) { hls.destroy(); hls = null; }
+    if (Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(()=>{});
+        spinner.style.display = 'none';
+        updateQualityMenu();
+      });
+      hls.on(Hls.Events.ERROR, (e, data) => {
+        if (data.fatal) spinner.style.display = 'block';
+      });
+      hls.on(Hls.Events.FRAG_BUFFERED, () => { spinner.style.display = 'none'; });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = url;
+      video.play().catch(()=>{});
+      spinner.style.display = 'none';
+    } else {
+      showToast("المتصفح لا يدعم التشغيل");
+      spinner.style.display = 'none';
+    }
+  }
+
+  function updateQualityMenu() {
+    if (!hls) return;
+    const menu = document.getElementById('qualityMenu');
+    const levels = hls.levels;
+    const autoItem = menu.querySelector('.quality-item');
+    menu.innerHTML = '';
+    menu.appendChild(autoItem);
+    levels.forEach((l, i) => {
+      const div = document.createElement('div');
+      div.className = 'quality-item';
+      div.innerHTML = `<i class="fa-solid fa-circle"></i> ${l.height}p`;
+      div.onclick = () => {
+        hls.currentLevel = i;
+        document.querySelectorAll('.quality-item').forEach(x => x.classList.remove('active-q'));
+        div.classList.add('active-q');
+        document.getElementById('qualityMenu').classList.remove('open');
+      };
+      menu.appendChild(div);
+    });
+  }
+
+  function closePlayer() {
+    if (hls) { hls.destroy(); hls = null; }
+    video.pause();
+    video.src = '';
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('qualityMenu').classList.remove('open');
+    document.getElementById('fsIcon').className = 'fa-solid fa-expand';
+    if (document.fullscreenElement) document.exitFullscreen();
+  }
+
+  function togglePlay() {
+    if (video.paused) { video.play(); document.querySelector('#playBtn i').className = 'fa-solid fa-pause'; }
+    else { video.pause(); document.querySelector('#playBtn i').className = 'fa-solid fa-play'; }
+  }
+  function seekBack() { video.currentTime = Math.max(0, video.currentTime - 10); }
+  function seekForward() { video.currentTime += 10; }
+
+  function toggleMute() {
+    video.muted = !video.muted;
+    document.querySelector('#muteBtn i').className = video.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+  }
+  function setVolume(v) {
+    video.volume = v;
+    video.muted = (v == 0);
+    document.querySelector('#muteBtn i').className = (v == 0) ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+  }
+  function toggleQuality() {
+    document.getElementById('qualityMenu').classList.toggle('open');
+  }
+  function setQuality(q, el) {
+    if (hls) {
+      if (q === 'auto') hls.currentLevel = -1;
+      else {
+        const idx = hls.levels.findIndex(l => String(l.height) === q);
+        if (idx > -1) hls.currentLevel = idx;
+      }
+    }
+    document.querySelectorAll('.quality-item').forEach(x => x.classList.remove('active-q'));
+    if (el) el.classList.add('active-q');
+    document.getElementById('qualityMenu').classList.remove('open');
+  }
+  function reloadStream() {
+    if (currentChId && channels[currentChId]) loadStream(channels[currentChId].url);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      overlay.requestFullscreen();
+      document.getElementById('fsIcon').className = 'fa-solid fa-compress';
+    } else {
+      document.exitFullscreen();
+      document.getElementById('fsIcon').className = 'fa-solid fa-expand';
+    }
+  }
+
+  // progress bar
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration || video.duration === Infinity) {
+      document.getElementById('timeDisplay').innerText = '🔴 مباشر';
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressDot').style.left = '100%';
+      return;
+    }
+    const pct = (video.currentTime / video.duration) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressDot').style.left = pct + '%';
+    const cur = formatTime(video.currentTime);
+    const dur = formatTime(video.duration);
+    document.getElementById('timeDisplay').innerText = `${cur} / ${dur}`;
+  });
+
+  document.getElementById('progressWrap').addEventListener('click', (e) => {
+    if (!video.duration || video.duration === Infinity) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    video.currentTime = pct * video.duration;
+  });
+
+  function formatTime(s) {
+    const m = Math.floor(s/60);
+    const sec = Math.floor(s%60);
+    return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  }
+
+  // auto hide controls
+  overlay.addEventListener('touchstart', () => { showControls(); resetHideTimer(); });
+  overlay.addEventListener('click', () => { showControls(); resetHideTimer(); });
+  function showControls() { overlay.classList.remove('controls-hidden'); }
+  function resetHideTimer() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { overlay.classList.add('controls-hidden'); }, 4000);
+  }
+
+  // ========== MATCH STATUS ==========
+  function checkStatus() {
+    const now = new Date();
+    document.querySelectorAll('.match-card').forEach(card => {
+      const date = card.getAttribute('data-date');
+      const time = card.getAttribute('data-time');
+      if (!date || !time) return;
+      const start = new Date(`${date}T${time}:00`);
+      const end = new Date(start.getTime() + 120*60000);
+      const statusBox = card.querySelector('.status-box');
+      let st = "";
+      if (now < start) { st = "لم تبدأ"; statusBox.style.background='#2a2a2a'; statusBox.style.color='#ccc'; }
+      else if (now <= end) { st = "جارية الآن"; statusBox.style.background='#e50914'; statusBox.style.color='#fff'; }
+      else { st = "انتهت"; statusBox.style.background='#1f1f1f'; statusBox.style.color='#777'; }
+      statusBox.innerText = st;
+      card.onclick = () => {
+        if (st === "جارية الآن") {
+          openPlayer({ getAttribute: (x) => card.getAttribute('data-url') });
+        } else {
+          showToast(st === "لم تبدأ" ? "⏳ لم تبدأ المباراة بعد" : "🏁 المباراة انتهت");
+        }
+      };
+    });
+  }
+
+  // ========== UI HELPERS ==========
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').style.display = 'block';
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').style.display = 'none';
+  }
+
+  function closePopupForever() {
+    localStorage.setItem('hideOmarPopup','true');
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  function showToast(text) {
+    const t = document.getElementById('toast');
+    t.innerText = text;
+    t.className = 'show';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.className = '', 3000);
+  }
+
+  // ========== SERVICE WORKER (مدمج) ==========
+  if ('serviceWorker' in navigator) {
+    // تسجيل Service Worker من خلال Blob URL
+    const swCode = `
+      const CACHE_NAME = 'omartv-v1';
+      const urlsToCache = ['index.html'];
+      self.addEventListener('install', event => {
+        event.waitUntil(
+          caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(urlsToCache))
+        );
+      });
+      self.addEventListener('fetch', event => {
+        event.respondWith(
+          caches.match(event.request)
+            .then(response => response || fetch(event.request))
+        );
+      });
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl)
+      .then(() => console.log('✅ Service Worker registered'))
+      .catch(err => console.log('❌ SW Error:', err));
+  }
+
+  // ========== INIT ==========
+  window.onload = function() {
+    if (!localStorage.getItem('hideOmarPopup')) {
+      document.getElementById('popup').style.display = 'flex';
+    }
+    checkStatus();
+    setInterval(checkStatus, 10000);
+  };
+</script>
+</body>
+</html>
